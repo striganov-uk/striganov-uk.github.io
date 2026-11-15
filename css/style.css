@@ -985,6 +985,7 @@ a:hover {
 }
 
 .request-form {
+  position: relative;
   display: grid;
   gap: 20px;
 }
@@ -1065,6 +1066,20 @@ textarea.control {
   display: grid;
   gap: 12px;
   justify-items: start;
+}
+
+/* Ловушка для спам-ботов: людям поле не видно */
+.form-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-submit .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .form-hint {
@@ -1195,6 +1210,44 @@ textarea.control {
   display: none;
 }
 
+/* Плашка бесплатного тарифа Netlify перекрывает нижнюю панель кнопок */
+#nl-badge-frame,
+iframe[id^="nl-badge"] {
+  display: none !important;
+}
+
+/* Полоса вакансий над шапкой */
+.hiring-bar {
+  background: var(--brand-deep);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.hiring-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 10px;
+}
+
+.hiring-text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 4px;
+}
+
+.hiring-call {
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hiring-call:hover {
+  color: var(--on-brand-muted);
+}
+
+
 /* Адаптив */
 @media (max-width: 1160px) {
   .header-phone {
@@ -1295,6 +1348,21 @@ textarea.control {
 }
 
 @media (max-width: 767px) {
+  .hiring-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-block: 8px;
+  }
+
+  .hiring-text {
+    flex: none;
+  }
+
+  .hiring-call {
+    padding-bottom: 4px;
+  }
+
   body {
     padding-bottom: 68px;
   }
@@ -1458,6 +1526,7 @@ textarea.control {
 }
 
 @media print {
+  .hiring-bar,
   .site-header,
   .action-bar,
   .site-footer,
