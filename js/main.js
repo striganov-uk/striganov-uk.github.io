@@ -3,8 +3,7 @@
 // После активации в письме от FormSubmit придёт случайная строка-псевдоним:
 // подставьте её в REQUEST_ENDPOINT вместо адреса, чтобы спрятать почту от спам-ботов.
 const REQUEST_EMAIL = '89221166119@mail.ru';
-// ТЕСТ: заявки уходят на тестовый ящик. Перед публикацией верните `${REQUEST_EMAIL}`.
-const REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/funduk00000@gmail.com';
+const REQUEST_ENDPOINT = `https://formsubmit.co/ajax/${REQUEST_EMAIL}`;
 
 initMenu();
 initRequestForm();
@@ -134,7 +133,7 @@ function initRequestForm() {
       _subject: `Заявка с сайта: ${value('topic')}`,
       _template: 'table',
       _captcha: 'false',
-      _honey: form.elements._honey.value,
+      _honey: form.elements._honey?.value || '',
       'Имя': value('name'),
       'Телефон': normalizePhone(value('phone')),
       'Email': email || 'не указан',
