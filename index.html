@@ -7,22 +7,15 @@
   <meta name="description" content="Управляющая организация в Нижнем Тагиле: обслуживание многоквартирных домов, зданий и сооружений, ремонт и строительство, клининг, аренда и сделки с недвижимостью. Телефон 8 (3435) 41-81-49.">
   <link rel="icon" type="image/jpeg" href="img/logo-small.jpg">
   <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#content">Перейти к содержанию</a>
 
-  <aside class="hiring-bar on-brand" aria-label="Вакансии">
-    <div class="wrap hiring-inner">
-      <p class="hiring-text"><strong>Ищем в команду:</strong> мастеров-универсалов и мастеров по комплексному обслуживанию домов.</p>
-      <a class="hiring-call" href="tel:+73435418149">Позвонить: 8&nbsp;(3435)&nbsp;41-81-49</a>
-    </div>
-  </aside>
-
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-current="page">
+      <a class="brand" href="index.html" aria-current="page">
         <img src="img/logo-small.jpg" width="52" height="52" alt="">
         <span class="brand-text"><span class="brand-kind">Управляющая организация</span><span class="brand-name">«Стриганов»</span></span>
       </a>
@@ -46,6 +39,21 @@
   </header>
 
   <main id="content">
+    <section class="vacancies on-brand" id="vacancies" aria-labelledby="vacancies-title">
+      <div class="wrap vacancies-inner">
+        <div class="vacancies-copy">
+          <h2 id="vacancies-title">Вакансии</h2>
+          <p class="vacancies-lead">Набираем в команду мастеров, строителей, сантехников и электриков.</p>
+          <p>В связи с расширением команды также ищем юриста, помощника руководителя и специалиста по работе с населением.</p>
+          <p>Также открыты другие вакансии.</p>
+        </div>
+        <div class="vacancies-actions">
+          <a class="btn btn-invert" href="contacts.html?topic=vacancy#request-form">Написать обращение</a>
+          <a class="btn btn-outline-light" href="tel:+73435418149">Позвонить</a>
+        </div>
+      </div>
+    </section>
+
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="banner on-brand" style="--art-bg: #3644a5">
@@ -68,16 +76,6 @@
             <li><a href="about.html">Узнать реквизиты<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="facts" aria-label="Контакты и режим работы">
-      <div class="wrap">
-        <dl class="facts-grid">
-          <div class="fact"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg><div><dt>Режим работы</dt><dd>пн–пт 09:00–18:00<br>обед 13:00–14:00</dd></div></div>
-          <div class="fact"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg><div><dt>Телефоны</dt><dd><a href="tel:+73435418149">8 (3435) 41-81-49</a> <span class="phone-role">дежурный секретарь</span><a href="tel:+79221166119">8 (922) 116-61-19</a> <span class="phone-role">директор</span><a href="tel:+79222252121">8 (922) 225-21-21</a> <span class="phone-role">представитель</span></dd></div></div>
-          <div class="fact"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><div><dt>Офис</dt><dd>г.&nbsp;Нижний&nbsp;Тагил, ул.&nbsp;Карла&nbsp;Маркса,&nbsp;23</dd></div></div>
-        </dl>
       </div>
     </section>
 
@@ -134,14 +132,24 @@
 
     <section class="section" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <video class="about-video" controls playsinline preload="none" poster="video/facade-lighting-poster.jpg" width="540" height="960" aria-label="Видео: монтаж светодиодной подсветки на фасаде дома">
-          <source src="video/facade-lighting.mp4" type="video/mp4">
-        </video>
+        <div class="about-videos">
+          <figure>
+            <video class="about-video" controls playsinline preload="none" poster="video/facade-lighting-poster.jpg" width="540" height="960" aria-labelledby="facade-video-caption">
+              <source src="video/facade-lighting.mp4" type="video/mp4">
+            </video>
+            <figcaption id="facade-video-caption">Монтаж фасадной подсветки</figcaption>
+          </figure>
+          <figure>
+            <video class="about-video" controls playsinline preload="none" poster="video/wall-painting-poster.jpg" width="540" height="1004" aria-labelledby="painting-video-caption">
+              <source src="video/wall-painting.mp4" type="video/mp4">
+            </video>
+            <figcaption id="painting-video-caption">Покраска стен</figcaption>
+          </figure>
+        </div>
         <div class="about-copy">
           <h2 id="about-title">Управление домами в интересах жителей</h2>
           <p>УО «ИП Стриганов М.С.» работает в интересах собственников и жителей многоквартирных домов: обеспечивает своевременное обслуживание, ремонт и контроль качества работ.</p>
           <p>Мы взаимодействуем с владельцами, подрядчиками и органами управления и соблюдаем стандарты содержания домов.</p>
-          <a class="text-link" href="about.html">Посмотреть реквизиты компании<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
         </div>
       </div>
     </section>
@@ -204,7 +212,7 @@
         <ul>
           <li><a href="https://vk.com/maximstriganov" target="_blank" rel="noreferrer">ВКонтакте: Максим Стриганов</a></li>
           <li><a href="https://vk.com/gkx_nizhniy_tagil" target="_blank" rel="noreferrer">Новости ЖКХ во ВКонтакте</a></li>
-          <li><a href="https://tagil.holme.ru/uk/5b767b6df61e829e1cb9923a/" target="_blank" rel="noreferrer">Партнёрский сайт</a></li>
+          <li><a href="https://vk.ru/domanovont" target="_blank" rel="noreferrer">Партнёрский сайт</a></li>
           <li><a href="about.html">Реквизиты</a></li>
         </ul>
       </div>

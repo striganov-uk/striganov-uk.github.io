@@ -587,46 +587,6 @@ a:hover {
   transform: translateX(3px);
 }
 
-/* Полоса фактов */
-.facts {
-  border-block: 1px solid var(--line);
-}
-
-.facts-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.fact {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  padding: 28px 24px 28px 0;
-}
-
-.fact + .fact {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-
-.fact > .icon {
-  margin-top: 3px;
-  color: var(--brand);
-}
-
-.fact dt {
-  margin-bottom: 4px;
-  font-weight: 600;
-}
-
-.fact dd {
-  color: var(--muted);
-}
-
-.fact dd a {
-  color: var(--ink);
-}
-
 /* Услуги */
 .service-grid {
   display: grid;
@@ -661,17 +621,33 @@ a:hover {
 /* О нас */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
+}
+
+.about-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-videos figure {
+  width: min(100%, 360px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-videos figcaption {
+  margin-top: 8px;
+  color: var(--muted);
 }
 
 .about-video {
   display: block;
-  width: min(100%, 380px);
+  width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
-  margin-inline: auto;
   border-radius: var(--radius-lg);
   background: #000000;
   object-fit: cover;
@@ -1216,37 +1192,65 @@ iframe[id^="nl-badge"] {
   display: none !important;
 }
 
-/* Полоса вакансий над шапкой */
+/* Вакансии */
+.vacancies,
 .hiring-bar {
   background: var(--brand-deep);
   color: #ffffff;
-  font-size: 0.9375rem;
-  line-height: 1.4;
+}
+
+.vacancies,
+.request-form {
+  scroll-margin-top: 100px;
+}
+
+.request-form .field[hidden] {
+  display: none;
+}
+
+.vacancies-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 36px;
+  padding-block: clamp(24px, 4vw, 48px);
+}
+
+.vacancies-copy {
+  display: grid;
+  flex: 1 1 540px;
+  gap: 8px;
+}
+
+.vacancies-copy h2 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.vacancies-lead {
+  font-size: clamp(1.0625rem, 2.25vw, 1.375rem);
+  font-weight: 650;
+}
+
+.vacancies-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .hiring-inner {
-  display: flex;
-  align-items: center;
-  gap: 8px 20px;
-  padding-block: 10px;
+  padding-block: 8px;
 }
 
-.hiring-text {
-  flex: 1;
-  min-width: 0;
-  padding-block: 4px;
-}
-
-.hiring-call {
+.hiring-link {
   color: #ffffff;
   font-weight: 600;
-  white-space: nowrap;
 }
 
-.hiring-call:hover {
+.hiring-link:hover {
   color: var(--on-brand-muted);
 }
-
 
 /* Адаптив */
 @media (max-width: 1160px) {
@@ -1324,10 +1328,6 @@ iframe[id^="nl-badge"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-video {
-    width: min(100%, 360px);
-  }
-
   .principles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1348,37 +1348,12 @@ iframe[id^="nl-badge"] {
 }
 
 @media (max-width: 767px) {
-  .hiring-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    padding-block: 8px;
-  }
-
-  .hiring-text {
-    flex: none;
-  }
-
-  .hiring-call {
-    padding-bottom: 4px;
+  .about-videos {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body {
     padding-bottom: 68px;
-  }
-
-  .facts-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .fact,
-  .fact + .fact {
-    padding: 20px 0;
-    border-left: 0;
-  }
-
-  .fact + .fact {
-    border-top: 1px solid var(--line);
   }
 
   .hero-actions .btn,
@@ -1527,6 +1502,7 @@ iframe[id^="nl-badge"] {
 
 @media print {
   .hiring-bar,
+  .vacancies,
   .site-header,
   .action-bar,
   .site-footer,

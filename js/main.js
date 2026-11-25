@@ -63,11 +63,13 @@ function initRequestForm() {
   if (!form) return;
 
   const status = form.querySelector('#form-status');
+  const addressField = form.querySelector('#address-field');
+  const isVacancy = () => form.elements.topic.value === 'Отклик на вакансию';
   const fields = {
     name: { test: (value) => value.length > 0, message: 'Укажите имя, чтобы мы знали, как к вам обращаться.' },
     phone: { test: (value) => normalizePhone(value) !== null, message: 'Укажите номер полностью: +7 (922) 000-00-00.' },
     email: { test: (value) => value === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), message: 'Проверьте email: в адресе должны быть символ @ и домен. Поле можно оставить пустым.' },
-    address: { test: (value) => value.length > 0, message: 'Укажите улицу и номер дома.' },
+    address: { test: (value) => isVacancy() || value.length > 0, message: 'Укажите улицу и номер дома.' },
     topic: { test: (value) => value.length > 0, message: 'Выберите тему обращения.' },
     message: { test: (value) => value.length > 0, message: 'Опишите, что случилось или какой у вас вопрос.' }
   };
@@ -107,6 +109,15 @@ function initRequestForm() {
 
   initPhoneMask(form.elements.phone);
 
+  function updateAddressField() {
+    addressField.hidden = isVacancy();
+    form.elements.address.required = !addressField.hidden;
+    if (addressField.hidden) setError('address', '');
+  }
+
+  updateAddressField();
+  form.elements.topic.addEventListener('change', updateAddressField);
+
   const submit = form.querySelector('button[type="submit"]');
   let sending = false;
 
@@ -137,7 +148,7 @@ function initRequestForm() {
       'Имя': value('name'),
       'Телефон': normalizePhone(value('phone')),
       'Email': email || 'не указан',
-      'Адрес дома': value('address'),
+      ...(!isVacancy() && { 'Адрес дома': value('address') }),
       'Тема': value('topic'),
       'Сообщение': value('message'),
       'Согласие на обработку ПД': 'да'
@@ -164,6 +175,7 @@ function initRequestForm() {
       if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || `HTTP ${response.status}`);
 
       form.reset();
+      updateAddressField();
       showStatus('success', ['Заявка отправлена. Мы свяжемся с вами в рабочее время: пн–пт 09:00–18:00.']);
     } catch (error) {
       console.error('Не удалось отправить заявку:', error);
@@ -193,7 +205,11 @@ function mailBody(payload) {
 // Ссылка «Запросить копию» со страницы документов сразу заполняет тему и сообщение.
 function applyLinkPrefill(form) {
   const params = new URLSearchParams(window.location.search);
-  const topics = { repair: 'Ремонт, строительство, клининг', realty: 'Аренда и сделки с недвижимостью' };
+  const topics = {
+    repair: 'Ремонт, строительство, клининг',
+    realty: 'Аренда и сделки с недвижимостью',
+    vacancy: 'Отклик на вакансию'
+  };
   if (topics[params.get('topic')]) form.elements.topic.value = topics[params.get('topic')];
 
   const documentName = params.get('document');
