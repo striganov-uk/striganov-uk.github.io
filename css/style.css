@@ -1209,16 +1209,15 @@ iframe[id^="nl-badge"] {
 }
 
 .vacancies-inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
-  gap: 20px 36px;
-  padding-block: clamp(24px, 4vw, 48px);
+  gap: 16px 36px;
+  padding-block: clamp(20px, 2.6vw, 36px);
 }
 
 .vacancies-copy {
   display: grid;
-  flex: 1 1 540px;
   gap: 8px;
 }
 
@@ -1229,14 +1228,81 @@ iframe[id^="nl-badge"] {
 }
 
 .vacancies-lead {
-  font-size: clamp(1.0625rem, 2.25vw, 1.375rem);
-  font-weight: 650;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  color: var(--on-brand-muted);
+}
+
+.vacancies-list {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 16px;
+}
+
+.vacancies-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding-block: 4px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.vacancies-list .icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--on-brand-muted);
+}
+
+.vacancies-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.vacancies-footer p {
+  color: var(--on-brand-muted);
 }
 
 .vacancies-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.vacancies-actions .btn {
+  padding-inline: 14px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 860px) {
+  .vacancies-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .vacancies-inner {
+    row-gap: 12px;
+  }
+
+  .vacancies-list {
+    column-gap: 10px;
+  }
+
+  .vacancies-list li {
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
 }
 
 .hiring-inner {
